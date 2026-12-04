@@ -4,10 +4,10 @@ conf t
 vlan 10
 name Segurança
 exit
-vlan 20 
+vlan 20
 name Tecnologia
 exit
-vlan 30 
+vlan 30
 name Estagiários
 exit
 vlan 40
@@ -57,13 +57,11 @@ exit
 
 
 
-
-
 Router Matriz
 ena
 conf t
 hostname Matriz
-int s0/3/0 
+int s0/3/0
 ip address 172.23.4.1 255.255.255.252
 no shut
 exit
@@ -72,18 +70,25 @@ network 172.23.0.0 0.0.1.255
 network 172.23.4.0 0.0.0.3
 no auto-summary
 exit
+interface g0/0
+no shutdown
+exit
 interface g0/0.10
 encapsulation dot1Q 10
 ip address 172.23.0.1 255.255.255.128
+exit
 interface g0/0.20
 encapsulation dot1Q 20
 ip address 172.23.0.129 255.255.255.128
+exit
 interface g0/0.30
 encapsulation dot1Q 30
 ip address 172.23.1.1 255.255.255.128
+exit
 interface g0/0.40
 encapsulation dot1Q 40
 ip address 172.23.1.129 255.255.255.128
+exit
 
 
 
@@ -91,7 +96,7 @@ Router FILIAL
 ena
 conf t
 hostname Filial
-int s0/3/1 
+int s0/3/1
 ip address 172.23.4.2 255.255.255.252
 no shut
 exit
@@ -100,37 +105,14 @@ network 172.23.2.0 0.0.1.255
 network 172.23.4.0 0.0.0.3
 no auto-summary
 exit
+interface g0/0
+no shutdown
+exit
 interface g0/0.50
 encapsulation dot1Q 50
 ip address 172.23.3.1 255.255.255.0
+exit
 interface g0/0.60
 encapsulation dot1Q 60
 ip address 172.23.2.1 255.255.255.0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+exit
