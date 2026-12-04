@@ -1,0 +1,136 @@
+Switch Matriz
+ena
+conf t
+vlan 10
+name Segurança
+exit
+vlan 20 
+name Tecnologia
+exit
+vlan 30 
+name Estagiários
+exit
+vlan 40
+name Diretoria
+exit
+int f0/1
+switchport mode access
+switchport access vlan 10
+exit
+int f0/2
+switchport mode access
+switchport access vlan 20
+exit
+int f0/3
+switchport mode access
+switchport access vlan 30
+exit
+int f0/4
+switchport mode access
+switchport access vlan 40
+exit
+int g0/1
+switchport mode trunk
+exit
+
+
+Switch Filial:
+ena
+conf t
+vlan 50
+name Gerenciamento
+exit
+vlan 60
+name Monitoramento
+exit
+int f0/5
+switchport mode access
+switchport access vlan 50
+exit
+int f0/6
+switchport mode access
+switchport access vlan 60
+exit
+int f0/2
+switchport mode trunk
+exit
+
+
+
+
+
+Router Matriz
+ena
+conf t
+hostname Matriz
+int s0/3/0 
+ip address 172.23.4.1 255.255.255.252
+no shut
+exit
+router eigrp 20
+network 172.23.0.0 0.0.1.255
+network 172.23.4.0 0.0.0.3
+no auto-summary
+exit
+interface g0/0.10
+encapsulation dot1Q 10
+ip address 172.23.0.1 255.255.255.128
+interface g0/0.20
+encapsulation dot1Q 20
+ip address 172.23.0.129 255.255.255.128
+interface g0/0.30
+encapsulation dot1Q 30
+ip address 172.23.1.1 255.255.255.128
+interface g0/0.40
+encapsulation dot1Q 40
+ip address 172.23.1.129 255.255.255.128
+
+
+
+Router FILIAL
+ena
+conf t
+hostname Filial
+int s0/3/1 
+ip address 172.23.4.2 255.255.255.252
+no shut
+exit
+router eigrp 20
+network 172.23.2.0 0.0.1.255
+network 172.23.4.0 0.0.0.3
+no auto-summary
+exit
+interface g0/0.50
+encapsulation dot1Q 50
+ip address 172.23.3.1 255.255.255.0
+interface g0/0.60
+encapsulation dot1Q 60
+ip address 172.23.2.1 255.255.255.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

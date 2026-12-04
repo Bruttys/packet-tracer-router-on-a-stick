@@ -1,0 +1,2 @@
+*.pkt binary
+*.txt text eol=lf
